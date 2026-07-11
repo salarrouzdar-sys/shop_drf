@@ -3,6 +3,7 @@ from rest_framework import viewsets
 from .models import Brand, Product, Category
 from .serializer import BrandSerializer, CategorySerializer, ProductSerializer
 from rest_framework.response import Response
+from drf_spectacular.utils import extend_schema
 
 # Create your views here.
 
@@ -10,25 +11,28 @@ class BrandView(viewsets.ViewSet):
     
     queryset = Brand.objects.all()
     
+    @extend_schema(responses= BrandSerializer)
     def list(self, request):
         serializer_data = BrandSerializer(self.queryset, many= True)
         return Response(serializer_data.data)
     
 
-class ProductView():
+class ProductView(viewsets.ViewSet):
     
     queryset = Product.objects.all()
     
+    @extend_schema(responses= ProductSerializer)
     def list(self, request):
         serializer_data = ProductSerializer(self.queryset, many= True)
         return Response(serializer_data.data)
 
 
 
-class CategoryView():
+class CategoryView(viewsets.ViewSet):
     
     queryset = Category.objects.all()
     
+    @extend_schema(responses= CategorySerializer)
     def list(self, request):
         serializer_data = CategorySerializer(self.queryset, many= True)
         return Response(serializer_data.data)
